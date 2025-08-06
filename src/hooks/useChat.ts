@@ -7,13 +7,13 @@ export function useChat() {
   const [loading, setLoading] = useState(false)
 
   // Handles prompt submission from the user
-  const submitPrompt = async (prompt: string) => {
+  const submitPrompt = async (prompt: string, language: string) => {
     // Add user's message to the message list
     setMessages((prev) => [...prev, { type: 'user', content: prompt }])
     setLoading(true)
 
     try {
-      const response: IAResponse = await sendPrompt(prompt)
+      const response: IAResponse = await sendPrompt(prompt, language)
       // If there's an error, show a fallback error message from the AI
       setMessages((prev) => [...prev, { type: 'ai', content: response }])
     } catch (error) {

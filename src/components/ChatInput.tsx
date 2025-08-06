@@ -1,18 +1,19 @@
 import { useState } from 'react'
 
 type ChatInputProps = {
-  onSubmit: (prompt: string) => void
+  onSubmit: (prompt: string, language: string) => void
   onReset: () => void
   loading?: boolean
 }
 
 export function ChatInput({ onSubmit, onReset, loading }: ChatInputProps) {
   const [input, setInput] = useState('')
+  const [language, setLanguage] = useState<'es' | 'en'>('es')
 
   // Trigger the send action if input is not empty
   const handleSend = () => {
     if (input.trim()) {
-      onSubmit(input.trim())
+      onSubmit(input.trim(), language)
       setInput('')
     }
   }
@@ -38,6 +39,17 @@ export function ChatInput({ onSubmit, onReset, loading }: ChatInputProps) {
       </div>
 
       <div className="flex gap-2">
+        <label className="flex items-center space-x-2 mb-4">
+          <span>Language:</span>
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value as 'es' | 'en')}
+            className="border rounded px-2 py-1"
+          >
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
         <button
           onClick={handleSend}
           disabled={loading || !input.trim()}
